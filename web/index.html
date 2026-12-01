@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Follow-Back Check</title>
+<meta name="description" content="See who doesn't follow you back on Instagram. Runs entirely in your browser: no login, no uploads.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="13" r="5"/><path d="M3 27c1.5-5 5-7.5 9-7.5s7.5 2.5 9 7.5"/><path d="M22 9l6 6M28 9l-6 6"/></svg>
+      <span>Follow-Back Check</span>
+    </div>
+    <span class="privacy-pill" title="All processing happens on this device">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 2.5 4v4c0 3.3 2.3 5.8 5.5 6.5 3.2-.7 5.5-3.2 5.5-6.5V4z"/></svg>
+      No login · nothing uploaded
+    </span>
+  </header>
+
+  <section class="intro">
+    <h1>Who doesn’t follow you back?</h1>
+    <p>Drop the data export Instagram emails you. This page reads it on your device and never asks for your password, so there is no risk to your account.</p>
+  </section>
+
+  <section class="load">
+    <label class="drop" id="drop" for="file-input">
+      <input type="file" id="file-input" multiple accept=".zip,.json,.html,application/zip,application/json,text/html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+      <strong>Drop your Instagram export here</strong>
+      <span>The <code>.zip</code> file works as-is. You can also pick <code>followers_1.json</code> and <code>following.json</code>, or the HTML versions.</span>
+      <span class="drop-btn">Choose files</span>
+    </label>
+
+    <details class="howto" id="howto">
+      <summary>How do I get my export? <span class="muted">(takes about 2 minutes to request)</span></summary>
+      <ol>
+        <li>Open <a href="https://accountscenter.instagram.com/info_and_permissions/dyi/" target="_blank" rel="noopener">Accounts Center → Download your information</a> in the Instagram app or website.</li>
+        <li>Choose <b>Download or transfer information</b>, pick your Instagram account, then <b>Some of your information</b>.</li>
+        <li>Tick only <b>Followers and following</b> under Connections.</li>
+        <li>Choose <b>Download to device</b>, date range <b>All time</b>, format <b>JSON</b> (HTML works too), media quality <b>Low</b>.</li>
+        <li>Instagram emails you when the file is ready, usually within minutes. Download the ZIP and drop it above.</li>
+      </ol>
+    </details>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="results" id="results">
+    <div class="source-bar">
+      <span class="source" id="source-label"></span>
+      <div class="source-actions">
+        <button type="button" class="link-btn" id="snapshot-btn">Save snapshot</button>
+        <button type="button" class="link-btn" id="reset-btn" hidden>Clear</button>
+      </div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="tabs" role="tablist" id="tabs"></div>
+
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Search usernames" autocomplete="off" aria-label="Search usernames">
+      <select id="sort" aria-label="Sort">
+        <option value="recent">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="az">A → Z</option>
+        <option value="za">Z → A</option>
+      </select>
+      <label class="check"><input type="checkbox" id="hide-kept"> Hide whitelisted</label>
+      <label class="check"><input type="checkbox" id="hide-visited"> Hide reviewed</label>
+    </div>
+
+    <p class="tab-hint" id="tab-hint"></p>
+
+    <ul class="list" id="list"></ul>
+    <button type="button" class="more" id="more" hidden>Show more</button>
+
+    <div class="export">
+      <span class="muted" id="count-label"></span>
+      <div class="export-actions">
+        <button type="button" id="copy-btn">Copy usernames</button>
+        <button type="button" id="csv-btn">Download CSV</button>
+      </div>
+    </div>
+    <textarea id="copy-fallback" class="copy-fallback" readonly hidden aria-label="Usernames"></textarea>
+  </section>
+
+  <footer class="foot">
+    <p>Tip: ★ whitelists an account (celebrities, brands) so it stays out of your way. Opening a profile marks it as reviewed. Both are remembered in this browser only.</p>
+    <p>Not affiliated with Instagram or Meta. Open source on <a href="https://github.com/5ecret99/InstaFollowers" target="_blank" rel="noopener">GitHub</a>.</p>
+  </footer>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

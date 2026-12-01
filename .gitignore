@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+# your personal Instagram data never belongs in git
+*.zip
+followers_*.json
+following.json
+followers_*.html
+following.html
+!tests/fixtures/**
